@@ -1,2 +1,2 @@
-# trex
+# TrexzXiterz
 apaa aja dh
