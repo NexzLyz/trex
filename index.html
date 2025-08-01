@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Toko File XZ & Easy Drag</title>
+  <style>
+    :root {
+      --bg-color: #f0f0f0;
+      --text-color: #000;
+      --box-color: #fff;
+      --header-color: #3f51b5;
+      --button-color: #4CAF50;
+    }
+
+    body.dark {
+      --bg-color: #121212;
+      --text-color: #f0f0f0;
+      --box-color: #1e1e1e;
+      --header-color: #222;
+      --button-color: #03dac6;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+    }
+
+    header {
+      background: var(--header-color);
+      color: white;
+      padding: 1em;
+      text-align: center;
+      position: relative;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .theme-dropdown {
+      position: absolute;
+      top: 1em;
+      right: 1em;
+    }
+
+    .theme-dropdown select {
+      padding: 5px 10px;
+      font-size: 0.9em;
+      border-radius: 5px;
+      border: none;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 2em;
+    }
+
+    h2 {
+      margin-top: 2em;
+    }
+
+    .product-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      justify-content: center;
+    }
+
+    .product {
+      background: var(--box-color);
+      border: 1px solid #8884;
+      border-radius: 8px;
+      padding: 1em;
+      width: 250px;
+    }
+
+    .product h3 {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .detail {
+      display: none;
+      margin-top: 10px;
+      border-top: 1px dashed #888;
+      padding-top: 10px;
+      font-size: 0.9em;
+    }
+
+    button {
+      background: var(--button-color);
+      color: black;
+      border: none;
+      padding: 0.5em;
+      margin-top: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+    }
+
+    #cartList {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    /* Chat AI */
+    .ai-chat {
+      margin-top: 3em;
+      border-top: 2px solid #ccc;
+      padding-top: 1em;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .ai-output {
+      background: var(--box-color);
+      padding: 1em;
+      border-radius: 8px;
+      margin-top: 1em;
+      white-space: pre-line;
+      font-size: 0.9em;
+      border: 1px solid #ccc;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9em;
+      margin-top: 40px;
+      color: #888;
+    }
+
+    a {
+      color: #2196f3;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>LIST FILE XZ & EASY DRAG ANDROID</h1>
+    <nav>
+      <a href="#">Produk</a>
+      <a href="#">Keranjang</a>
+      <a href="https://wa.me/6282387825683" target="_blank">Chat WA</a>
+    </nav>
+    <div class="theme-dropdown">
+      <select id="themeSelector" onchange="selectTheme(this.value)">
+        <option value="light">✨ Terang</option>
+        <option value="dark">🌜 Gelap</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <h2>XZ SETTING</h2>
+    <div class="product-container" id="xzList"></div>
+
+    <h2>EASY DRAG</h2>
+    <div class="product-container" id="dragList"></div>
+
+    <h2>Keranjang Belanja</h2>
+    <ul id="cartList"></ul>
+    <p>Total: <strong><span id="totalPrice">Rp 0</span></strong></p>
+
+    <!-- AI CHAT -->
+    <div class="ai-chat">
+      <h2>🧠 Asisten AI (/order)</h2>
+      <input type="text" id="aiInput" placeholder="Ketik /order lalu Enter..." style="width:100%;padding:10px;margin-top:10px;">
+      <div class="ai-output" id="aiOutput"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Apakah file ini auto headshot? <strong>Tidak!</strong></p>
+    <p>© 2025 @XZ.SETTING</p>
+  </footer>
+
+  <script>
+    const detailXZ = `
+<ul>
+  <li>Smoother hit detection</li>
+  <li>Sliper drag shoot</li>
+  <li>Bullets stick to the head better</li>
+  <li>More flexible aiming</li>
+  <li>Improved X, Y, Z sensitivity</li>
+  <li>Faster animation, reload M1887</li>
+  <li>Set when reload animation starts</li>
+  <li>Set when reload animation stops</li>
+  <li>More stable drag headshot</li>
+</ul>
+`;
+
+    const aiListResponse = `
+<b>*LIST FILE XZ ANDROID*</b><br>
+• XZ SETTING V1 – 25K<br>
+• XZ SETTING V2 – 40K<br>
+• XZ SETTING V3 – 50K<br>
+• XZ SETTING VVIP – 70K<br><br>
+
+<b>*LIST FILE EASY DRAG ANDROID*</b><br>
+• EASY DRAG 36% – 10K<br>
+• EASY DRAG 50% – 25K<br>
+• EASY DRAG 67% – 40K<br>
+• EASY DRAG 70% – 55K<br>
+• EASY DRAG 86% – 73K<br><br>
+
+<b>*BENEFIT @XZ.SETTING:*</b><br>
+&bull; smoother hit detection<br>
+&bull; sliper drag shoot<br>
+&bull; bullets stick to the head better<br>
+&bull; flexible movement<br>
+&bull; improve X/Y/Z sensitivity<br>
+&bull; fast animation & reload M1887<br>
+&bull; timing reload start & stop<br>
+&bull; more stable drag headshot<br><br>
+
+<b>Auto Headshot?</b> ❌ Tidak!<br><br>
+<b>CHAT WA:</b> <a href="https://wa.me/6282387825683" target="_blank">Klik untuk chat WhatsApp</a>
+`;
+
+    const productsXZ = [
+      { name: "XZ SETTING V1", price: 25000 },
+      { name: "XZ SETTING V2", price: 40000 },
+      { name: "XZ SETTING V3", price: 50000 },
+      { name: "XZ SETTING VVIP", price: 70000 }
+    ];
+
+    const productsDrag = [
+      { name: "EASY DRAG 36%", price: 10000 },
+      { name: "EASY DRAG 50%", price: 25000 },
+      { name: "EASY DRAG 67%", price: 40000 },
+      { name: "EASY DRAG 70%", price: 55000 },
+      { name: "EASY DRAG 86%", price: 73000 }
+    ];
+
+    function renderProduct(list, products, showDetail) {
+      products.forEach((p) => {
+        const box = document.createElement('div');
+        box.className = 'product';
+        const id = "detail-" + p.name.replace(/\s+/g, '-');
+
+        box.innerHTML = `
+          <h3 onclick="toggleDetail('${id}')">${p.name}</h3>
+          <p><strong>Rp ${p.price.toLocaleString()}</strong></p>
+          <button onclick="addToCart('${p.name}', ${p.price})">Tambah ke Keranjang</button>
+          ${showDetail ? `<div class="detail" id="${id}">${detailXZ}</div>` : ''}
+        `;
+        list.appendChild(box);
+      });
+    }
+
+    function addToCart(name, price) {
+      const item = document.createElement("li");
+      item.textContent = `${name} - Rp ${price.toLocaleString()}`;
+      document.getElementById("cartList").appendChild(item);
+
+      let total = 0;
+      document.querySelectorAll("#cartList li").forEach(li => {
+        const num = parseInt(li.textContent.replace(/[^0-9]/g, ""));
+        total += num;
+      });
+      document.getElementById("totalPrice").textContent = `Rp ${total.toLocaleString()}`;
+    }
+
+    function toggleDetail(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === "block") ? "none" : "block";
+    }
+
+    function selectTheme(value) {
+      document.body.classList.toggle("dark", value === "dark");
+    }
+
+    // AI Feature
+    document.getElementById("aiInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        const val = e.target.value.trim().toLowerCase();
+        const output = document.getElementById("aiOutput");
+        if (val === "/order") {
+          output.innerHTML = aiListResponse;
+        } else {
+          output.innerHTML = "Perintah tidak dikenali. Coba ketik: <code>/order</code>";
+        }
+        e.target.value = "";
+      }
+    });
+
+    renderProduct(document.getElementById("xzList"), productsXZ, true);
+    renderProduct(document.getElementById("dragList"), productsDrag, false);
+  </script>
+
+</body>
+</html>
